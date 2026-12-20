@@ -11,7 +11,7 @@ const Events = () => {
       <div className="relative h-[110vw] max-h-142.5 min-[701px]:h-137.5 min-[701px]:max-h-[65vw] min-[901px]:h-160 [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_span]:absolute [&_span]:bottom-6 [&_span]:left-6 [&_span]:font-display [&_span]:text-xl [&_span]:italic [&_span]:text-white [&_span]:[text-shadow:0_1px_8px_#1d342b]">
         <img
           src={photo("cerimonia-atual")}
-          alt="Cerimônia de casamento vista do espaço dos músicos"
+          alt="Casamento da Raissa e do Valdinei visto do espaço dos músicos"
           loading="lazy"
         />
         <span>Uma trilha para cada história.</span>
