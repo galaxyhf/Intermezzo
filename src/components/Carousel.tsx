@@ -90,14 +90,16 @@ const Carousel = ({ items }: CarouselProps) => {
         </div>
       </div>
       {items.length > 1 && (
-        <div className="mt-3 flex items-center justify-center text-[#21483a]">
+        <div className="mt-4 flex items-center justify-center gap-1 text-[#21483a]">
           <button
             type="button"
             onClick={() => move(-1)}
             aria-label="Foto anterior"
-            className="grid size-11 place-items-center rounded-full transition-colors hover:bg-[#e5eae1] motion-reduce:transition-none"
+            className="group grid size-11 place-items-center rounded-full"
           >
-            <CaretLeft size={18} />
+            <span className="grid size-8 place-items-center rounded-full bg-[#f9faf6] shadow-[inset_0_0_0_1px_#193a3014,0_4px_10px_-5px_#193a3040] transition-[filter,transform] group-hover:brightness-95 group-active:scale-90 motion-reduce:transition-none">
+              <CaretLeft size={16} weight="bold" />
+            </span>
           </button>
           <div className="flex items-center" aria-label="Escolher foto">
             {items.map((item, index) => (
@@ -107,10 +109,10 @@ const Carousel = ({ items }: CarouselProps) => {
                 onClick={() => setActive(index)}
                 aria-label={`Ir para foto ${index + 1}`}
                 aria-current={index === active ? "true" : undefined}
-                className="grid size-8 place-items-center"
+                className="group grid size-7 place-items-center"
               >
                 <span
-                  className={`size-2 rounded-full ${index === active ? "bg-[#21483a]" : "bg-[#a8b8aa]"}`}
+                  className={`size-2 rounded-full transition-[background-color,transform] motion-reduce:transition-none ${index === active ? "scale-120 bg-[#21483a]" : "bg-[#21483a]/20 group-hover:bg-[#21483a]/40"}`}
                 />
               </button>
             ))}
@@ -119,9 +121,11 @@ const Carousel = ({ items }: CarouselProps) => {
             type="button"
             onClick={() => move(1)}
             aria-label="Próxima foto"
-            className="grid size-11 place-items-center rounded-full transition-colors hover:bg-[#e5eae1] motion-reduce:transition-none"
+            className="group grid size-11 place-items-center rounded-full"
           >
-            <CaretRight size={18} />
+            <span className="grid size-8 place-items-center rounded-full bg-[#f9faf6] shadow-[inset_0_0_0_1px_#193a3014,0_4px_10px_-5px_#193a3040] transition-[filter,transform] group-hover:brightness-95 group-active:scale-90 motion-reduce:transition-none">
+              <CaretRight size={16} weight="bold" />
+            </span>
           </button>
           {!reducedMotion && (
             <button
