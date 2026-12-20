@@ -52,7 +52,7 @@ const Carousel = ({ items }: CarouselProps) => {
       }}
     >
       <div
-        className="overflow-hidden"
+        className="overflow-hidden rounded-xl"
         onTouchStart={(event) => {
           touchStart.current = event.touches[0].clientX;
         }}
@@ -90,12 +90,12 @@ const Carousel = ({ items }: CarouselProps) => {
         </div>
       </div>
       {items.length > 1 && (
-        <div className="mt-4 flex items-center justify-center gap-2 text-[#21483a]">
+        <div className="mt-3 flex items-center justify-center text-[#21483a]">
           <button
             type="button"
             onClick={() => move(-1)}
             aria-label="Foto anterior"
-            className="grid size-11 place-items-center hover:text-[#697e6b]"
+            className="grid size-11 place-items-center rounded-full transition-colors hover:bg-[#e5eae1] motion-reduce:transition-none"
           >
             <CaretLeft size={18} />
           </button>
@@ -107,7 +107,7 @@ const Carousel = ({ items }: CarouselProps) => {
                 onClick={() => setActive(index)}
                 aria-label={`Ir para foto ${index + 1}`}
                 aria-current={index === active ? "true" : undefined}
-                className="grid size-9 place-items-center"
+                className="grid size-8 place-items-center"
               >
                 <span
                   className={`size-2 rounded-full ${index === active ? "bg-[#21483a]" : "bg-[#a8b8aa]"}`}
@@ -119,7 +119,7 @@ const Carousel = ({ items }: CarouselProps) => {
             type="button"
             onClick={() => move(1)}
             aria-label="Próxima foto"
-            className="grid size-11 place-items-center hover:text-[#697e6b]"
+            className="grid size-11 place-items-center rounded-full transition-colors hover:bg-[#e5eae1] motion-reduce:transition-none"
           >
             <CaretRight size={18} />
           </button>
@@ -132,7 +132,7 @@ const Carousel = ({ items }: CarouselProps) => {
                   ? "Reproduzir fotos automaticamente"
                   : "Pausar reprodução automática"
               }
-              className="ml-2 grid size-11 place-items-center hover:text-[#697e6b]"
+              className="ml-1 grid size-11 place-items-center rounded-full text-[#697e6b] transition-colors hover:bg-[#e5eae1] motion-reduce:transition-none"
             >
               {paused ? <Play size={16} /> : <Pause size={16} />}
             </button>
