@@ -1,0 +1,146 @@
+import { CaretLeft, CaretRight, Pause, Play } from "@phosphor-icons/react";
+import { useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { photo } from "../lib/site";
+import { photoCaptionClass } from "../lib/styles";
+
+type Photo = { name: string; alt: string; caption: string };
+
+type CarouselProps = { items: Photo[] };
+
+const Carousel = ({ items }: CarouselProps) => {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  const touchStart = useRef<number | null>(null);
+  const reducedMotion = useReducedMotion();
+  const automatic = !paused && !interacting && !reducedMotion;
+
+  useEffect(() => {
+    if (!automatic || items.length < 2) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden)
+        setActive((current) => (current + 1) % items.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [automatic, items.length]);
+
+  const move = (direction: number) => {
+    setActive((current) => (current + direction + items.length) % items.length);
+  };
+
+  if (items.length === 0) return null;
+
+  return (
+    <div
+      role="region"
+      aria-roledescription="carrossel"
+      aria-label="Fotos de eventos"
+      className="mx-auto w-full max-w-155"
+      onMouseEnter={() => setInteracting(true)}
+      onMouseLeave={() => setInteracting(false)}
+      onFocusCapture={() => setInteracting(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setInteracting(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          move(event.key === "ArrowLeft" ? -1 : 1);
+        }
+      }}
+    >
+      <div
+        className="overflow-hidden"
+        onTouchStart={(event) => {
+          touchStart.current = event.touches[0].clientX;
+        }}
+        onTouchEnd={(event) => {
+          if (touchStart.current === null) return;
+          const distance = event.changedTouches[0].clientX - touchStart.current;
+          if (Math.abs(distance) > 50) move(distance < 0 ? 1 : -1);
+          touchStart.current = null;
+        }}
+      >
+        <div
+          className="flex motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out"
+          style={{ transform: `translateX(-${active * 100}%)` }}
+          aria-live={automatic ? "off" : "polite"}
+        >
+          {items.map(({ name, alt, caption }, index) => (
+            <figure
+              key={name}
+              role="group"
+              aria-roledescription="foto"
+              aria-label={`${index + 1} de ${items.length}`}
+              aria-hidden={index !== active}
+              className="relative aspect-4/3 w-full shrink-0 min-[701px]:aspect-3/2"
+            >
+              <img
+                src={photo(name)}
+                alt={alt}
+                loading="lazy"
+                draggable={false}
+                className="h-full w-full object-cover"
+              />
+              <figcaption className={photoCaptionClass}>{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+      {items.length > 1 && (
+        <div className="mt-4 flex items-center justify-center gap-2 text-[#21483a]">
+          <button
+            type="button"
+            onClick={() => move(-1)}
+            aria-label="Foto anterior"
+            className="grid size-11 place-items-center hover:text-[#697e6b]"
+          >
+            <CaretLeft size={18} />
+          </button>
+          <div className="flex items-center" aria-label="Escolher foto">
+            {items.map((item, index) => (
+              <button
+                key={item.name}
+                type="button"
+                onClick={() => setActive(index)}
+                aria-label={`Ir para foto ${index + 1}`}
+                aria-current={index === active ? "true" : undefined}
+                className="grid size-9 place-items-center"
+              >
+                <span
+                  className={`size-2 rounded-full ${index === active ? "bg-[#21483a]" : "bg-[#a8b8aa]"}`}
+                />
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => move(1)}
+            aria-label="Próxima foto"
+            className="grid size-11 place-items-center hover:text-[#697e6b]"
+          >
+            <CaretRight size={18} />
+          </button>
+          {!reducedMotion && (
+            <button
+              type="button"
+              onClick={() => setPaused((value) => !value)}
+              aria-label={
+                paused
+                  ? "Reproduzir fotos automaticamente"
+                  : "Pausar reprodução automática"
+              }
+              className="ml-2 grid size-11 place-items-center hover:text-[#697e6b]"
+            >
+              {paused ? <Play size={16} /> : <Pause size={16} />}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Carousel;
