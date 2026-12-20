@@ -1,7 +1,7 @@
 import { headingClass, textLinkClass } from "../lib/styles";
 import { useForm } from "react-hook-form";
 import { ArrowUpRight, WhatsappLogo } from "@phosphor-icons/react";
-import { events, phoneDisplay, whatsapp } from "../lib/site";
+import { events, phoneDisplay, whatsappContact } from "../lib/site";
 import { buildQuoteUrl, type Quote } from "../lib/quote";
 
 const labelClass = "flex flex-col gap-2 text-xs font-bold";
@@ -38,7 +38,7 @@ const Contact = () => {
         </p>
         <a
           className="mt-7.5 flex items-center gap-3 text-base font-bold min-[701px]:mt-10.5"
-          href={whatsapp}
+          href={whatsappContact}
           target="_blank"
           rel="noreferrer"
         >

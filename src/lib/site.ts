@@ -11,3 +11,4 @@ export const photo = (name: string) =>
 export const portfolioUrl = `${import.meta.env.BASE_URL}portfolio-trio-intermezzo.pdf`;
 export const phoneDisplay = "(21) 97067-3007";
 export const whatsapp = "https://wa.me/5521970673007";
+export const whatsappContact = `${whatsapp}?text=${encodeURIComponent("Olá! Conheci o Trio Intermezzo e gostaria de saber mais sobre a disponibilidade e os valores para o meu evento. 💚")}`;

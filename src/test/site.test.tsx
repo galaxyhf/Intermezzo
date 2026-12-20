@@ -39,7 +39,9 @@ describe("formulário de orçamento", () => {
     expect(url.searchParams.get("text")).toContain("Meu nome é Ana e");
     expect(url.searchParams.get("text")).toContain("Local: Niterói");
     expect(url.searchParams.get("text")).toContain("Data: 15/06/2027");
-    expect(screen.getByRole("link", { name: /97067-3007/ })).toHaveAttribute("href", "https://wa.me/5521970673007");
+    const contactUrl = new URL(screen.getByRole("link", { name: /97067-3007/ }).getAttribute("href")!);
+    expect(contactUrl.origin + contactUrl.pathname).toBe("https://wa.me/5521970673007");
+    expect(contactUrl.searchParams.get("text")).toBe("Olá! Conheci o Trio Intermezzo e gostaria de saber mais sobre a disponibilidade e os valores para o meu evento. 💚");
     open.mockRestore();
   });
 

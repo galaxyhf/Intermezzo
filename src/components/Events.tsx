@@ -1,4 +1,4 @@
-import { headingClass, textLinkClass } from "../lib/styles";
+import { headingClass, photoCaptionClass, textLinkClass } from "../lib/styles";
 import { ArrowRight } from "@phosphor-icons/react";
 import { photo } from "../lib/site";
 
@@ -8,14 +8,18 @@ const Events = () => {
       id="eventos"
       className="scroll-mt-21.25 flex flex-col gap-11.25 px-[6%] py-21.25 min-[701px]:grid min-[701px]:grid-cols-2 min-[701px]:items-center min-[701px]:gap-[6%] min-[701px]:px-[7%] min-[701px]:py-[clamp(80px,10vw,150px)] min-[901px]:gap-[10%]"
     >
-      <div className="relative h-[110vw] max-h-142.5 min-[701px]:h-137.5 min-[701px]:max-h-[65vw] min-[901px]:h-160 [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_span]:absolute [&_span]:bottom-6 [&_span]:left-6 [&_span]:font-display [&_span]:text-xl [&_span]:italic [&_span]:text-white [&_span]:[text-shadow:0_1px_8px_#1d342b]">
-        <img
-          src={photo("cerimonia-atual")}
-          alt="Casamento da Raissa e do Valdinei visto do espaço dos músicos"
-          loading="lazy"
-        />
-        <span>Uma trilha para cada história.</span>
-      </div>
+      <figure className="relative">
+        <div className="h-[110vw] max-h-142.5 min-[701px]:h-137.5 min-[701px]:max-h-[65vw] min-[901px]:h-160 [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+          <img
+            src={photo("cerimonia-atual")}
+            alt="Cerimônia de casamento vista do espaço dos músicos"
+            loading="lazy"
+          />
+        </div>
+        <figcaption className={photoCaptionClass}>
+          Casamento da Raissa e do Valdinei
+        </figcaption>
+      </figure>
       <div className="[&>p:not(:first-child)]:my-5.5 [&>p:not(:first-child)]:max-w-107.5 [&>p:not(:first-child)]:leading-[1.8] [&>p:not(:first-child)]:text-[#627268] min-[701px]:[&>p:not(:first-child)]:my-7.5">
         <p className="text-[10px] font-bold tracking-[.2em] text-[#586f60]">
           PARA CELEBRAR
