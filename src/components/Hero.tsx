@@ -42,10 +42,11 @@ const Hero = () => {
           <span>Música para celebrar a vida</span>
         </div>
       </div>
-      <div className="relative flex aspect-[1339/1174] items-center overflow-hidden bg-[#0c2d24] after:pointer-events-none after:absolute after:inset-x-0 after:top-1/2 after:bottom-0 after:bg-linear-to-t after:from-[#071d1599] after:to-transparent after:content-[''] min-[701px]:aspect-auto min-[701px]:min-h-150 [&_img]:w-full [&_img]:object-contain">
+      <div className="relative aspect-[1339/1174] overflow-hidden bg-[#0c2d24] after:pointer-events-none after:absolute after:inset-x-0 after:top-1/2 after:bottom-0 after:bg-linear-to-t after:from-[#071d1599] after:to-transparent after:content-[''] min-[701px]:self-center">
         <img
           src={photo("trio-atual")}
           alt="Lucas, Nycole e Lethicia com seus instrumentos"
+          className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute bottom-5.5 left-6 z-1 font-display text-xl text-white min-[701px]:bottom-8 min-[701px]:left-8.75 [&_span]:mt-1.5 [&_span]:block [&_span]:font-sans [&_span]:text-[11px] [&_span]:text-[#e3e7dc]">
           Lucas, Nycole & Lethicia <span>Trio Intermezzo</span>

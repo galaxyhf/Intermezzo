@@ -7,6 +7,7 @@ import { buildQuoteUrl, type Quote } from "../lib/quote";
 const labelClass = "flex flex-col gap-2 text-xs font-bold";
 const fieldClass = "w-full rounded-none border-0 border-b border-[#cbd5ce] bg-transparent py-3 text-[13px] font-normal";
 const optionalClass = "font-normal text-[#5b6d61]";
+const requiredMark = <span aria-hidden="true" className="text-[#a33535]"> *</span>;
 
 const Contact = () => {
   const {
@@ -61,24 +62,24 @@ const Contact = () => {
         <p>Preencha os detalhes para conversar com a gente pelo WhatsApp.</p>
         <div className="my-7.5 grid grid-cols-2 gap-x-3.5 gap-y-5 max-[480px]:grid-cols-1 min-[701px]:gap-x-4.5 min-[701px]:gap-y-5.75">
           <label className={labelClass}>
-            Seu nome <span className={optionalClass}>(obrigatório)</span>
+            <span>Seu nome{requiredMark}</span>
             <input
               className={fieldClass}
               placeholder="Como podemos chamar você?"
               {...register("name", { validate: (value) => value.trim().length > 0 })}
-              aria-required="true"
+              required
               aria-describedby={errors.name ? "name-error" : undefined}
               aria-invalid={!!errors.name}
             />
             {errors.name && <small className="text-[#a33535]" id="name-error">Informe seu nome.</small>}
           </label>
           <label className={labelClass}>
-            Tipo de evento <span className={optionalClass}>(obrigatório)</span>
+            <span>Tipo de evento{requiredMark}</span>
             <select
               className={fieldClass}
               defaultValue=""
               {...register("event", { required: true })}
-              aria-required="true"
+              required
               aria-describedby={errors.event ? "event-error" : undefined}
               aria-invalid={!!errors.event}
             >
@@ -92,12 +93,28 @@ const Contact = () => {
             {errors.event && <small className="text-[#a33535]" id="event-error">Selecione uma ocasião.</small>}
           </label>
           <label className={labelClass}>
-            Data <span className={optionalClass}>(opcional)</span>
-            <input className={fieldClass} type="date" {...register("date")} />
+            <span>Data{requiredMark}</span>
+            <input
+              className={fieldClass}
+              type="date"
+              {...register("date", { required: true })}
+              required
+              aria-describedby={errors.date ? "date-error" : undefined}
+              aria-invalid={!!errors.date}
+            />
+            {errors.date && <small className="text-[#a33535]" id="date-error">Informe a data do evento.</small>}
           </label>
           <label className={labelClass}>
-            Local <span className={optionalClass}>(opcional)</span>
-            <input className={fieldClass} placeholder="Cidade ou espaço" {...register("location")} />
+            <span>Local{requiredMark}</span>
+            <input
+              className={fieldClass}
+              placeholder="Cidade ou espaço"
+              {...register("location", { validate: (value) => value.trim().length > 0 })}
+              required
+              aria-describedby={errors.location ? "location-error" : undefined}
+              aria-invalid={!!errors.location}
+            />
+            {errors.location && <small className="text-[#a33535]" id="location-error">Informe o local do evento.</small>}
           </label>
           <label className={`${labelClass} col-span-full`}>
             Conte um pouco mais <span className={optionalClass}>(opcional)</span>

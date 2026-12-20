@@ -15,6 +15,8 @@ describe("formulário de orçamento", () => {
     expect(name).toHaveAttribute("aria-invalid", "true");
     expect(name).toHaveAccessibleDescription("Informe seu nome.");
     expect(screen.getByText("Selecione uma ocasião.")).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Data/)).toHaveAccessibleDescription("Informe a data do evento.");
+    expect(screen.getByLabelText(/^Local/)).toHaveAccessibleDescription("Informe o local do evento.");
     expect(open).not.toHaveBeenCalled();
     open.mockRestore();
   });
@@ -25,6 +27,7 @@ describe("formulário de orçamento", () => {
     render(<Contact />);
     await user.type(screen.getByRole("textbox", { name: /seu nome/i }), "  Ana  ");
     await user.selectOptions(screen.getByRole("combobox", { name: /tipo de evento/i }), "Casamento");
+    await user.type(screen.getByLabelText(/^Data/), "2027-06-15");
     await user.type(screen.getByRole("textbox", { name: /local/i }), "  Niterói  ");
     await user.click(screen.getByRole("button", { name: /enviar pelo whatsapp/i }));
     expect(open).toHaveBeenCalledOnce();
@@ -35,7 +38,19 @@ describe("formulário de orçamento", () => {
     expect(url.origin + url.pathname).toBe("https://wa.me/5521970673007");
     expect(url.searchParams.get("text")).toContain("Meu nome é Ana e");
     expect(url.searchParams.get("text")).toContain("Local: Niterói");
+    expect(url.searchParams.get("text")).toContain("Data: 15/06/2027");
     expect(screen.getByRole("link", { name: /97067-3007/ })).toHaveAttribute("href", "https://wa.me/5521970673007");
+    open.mockRestore();
+  });
+
+  it("rejeita um local com apenas espaços", async () => {
+    const user = userEvent.setup();
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    render(<Contact />);
+    await user.type(screen.getByLabelText(/^Local/), "   ");
+    await user.click(screen.getByRole("button", { name: /enviar pelo whatsapp/i }));
+    expect(screen.getByLabelText(/^Local/)).toHaveAccessibleDescription("Informe o local do evento.");
+    expect(open).not.toHaveBeenCalled();
     open.mockRestore();
   });
 });
