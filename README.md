@@ -20,4 +20,4 @@ O formulário prepara uma mensagem no WhatsApp; a pessoa confirma o envio no apl
 
 No Vercel, importe o repositório, use `npm run build` e `dist` como diretório de saída. O projeto usa caminhos relativos para permitir hospedagem em subdiretórios, incluindo GitHub Pages.
 
-Antes de publicar, substitua o valor relativo de `og:image` em `index.html` pela URL HTTPS absoluta da imagem no domínio definitivo. Redes sociais podem exigir uma URL absoluta e manter prévias antigas em cache. Verifique a prévia depois da publicação.
+O domínio canônico e a imagem de compartilhamento estão configurados em `index.html` para `https://triointermezzo.vercel.app/`. Redes sociais podem manter prévias antigas em cache; verifique a prévia depois da publicação.
