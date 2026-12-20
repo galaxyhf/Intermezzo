@@ -6,7 +6,7 @@ import { photo } from "../lib/site";
 const Hero = () => {
   const reducedMotion = useReducedMotion();
   return (
-    <section className="flex flex-col bg-forest text-[#f7f5eb] min-[701px]:grid min-[701px]:min-h-[calc(100svh-88px)] min-[701px]:grid-cols-[1fr_45%] min-[901px]:grid-cols-[1fr_48%]">
+    <section className="flex flex-col bg-forest pt-18.5 text-[#f7f5eb] min-[701px]:grid min-[701px]:min-h-screen min-[701px]:grid-cols-[1fr_45%] min-[701px]:pt-22 min-[901px]:grid-cols-[1fr_48%]">
       <div className="flex flex-col justify-between px-[6%] pt-17.5 pb-6.25 min-[701px]:pt-[clamp(70px,8vw,130px)] min-[701px]:pr-[8%] min-[701px]:pb-8 min-[701px]:pl-[9%] min-[901px]:pl-[12%]">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}

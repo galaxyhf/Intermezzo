@@ -49,4 +49,12 @@ describe("navegação", () => {
     await user.click(screen.getByRole("link", { name: "O trio" }));
     expect(screen.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
   });
+
+  it("fecha o menu com Escape", async () => {
+    const user = userEvent.setup();
+    render(<Header />);
+    await user.click(screen.getByRole("button", { name: "Abrir menu" }));
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
+  });
 });
