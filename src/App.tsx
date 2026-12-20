@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Members from "./components/Members";
 import Events from "./components/Events";
+import Gallery from "./components/Gallery";
 import Repertoire from "./components/Repertoire";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -19,7 +20,7 @@ const App = () => {
   return (
     <>
       <motion.div
-        className="fixed top-0 left-0 z-100 h-[3px] w-full origin-left bg-[#c9b78c]"
+        className="fixed top-0 left-0 z-100 h-0.75 w-full origin-left bg-[#c9b78c]"
         style={{ scaleX: reducedMotion ? 0 : progress }}
       />
       <a
@@ -34,6 +35,7 @@ const App = () => {
         <About />
         <Members />
         <Events />
+        <Gallery />
         <Repertoire />
         <Contact />
       </main>

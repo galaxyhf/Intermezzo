@@ -20,13 +20,13 @@ const Contact = () => {
   return (
     <section
       id="contato"
-      className="grid scroll-mt-[85px] gap-[50px] bg-[#f8f7f0] px-[6%] py-[85px] min-[701px]:grid-cols-2 min-[701px]:gap-[5%] min-[701px]:px-[7%] min-[701px]:py-[clamp(80px,10vw,150px)] min-[901px]:gap-[10%]"
+      className="grid scroll-mt-21.25 gap-12.5 bg-[#f8f7f0] px-[6%] py-21.25 min-[701px]:grid-cols-2 min-[701px]:gap-[5%] min-[701px]:px-[7%] min-[701px]:py-[clamp(80px,10vw,150px)] min-[901px]:gap-[10%]"
     >
-      <div className="[&>p:not(:first-child)]:max-w-[370px] [&>p:not(:first-child)]:leading-[1.8] [&>p:not(:first-child)]:text-[#627268]">
+      <div className="[&>p:not(:first-child)]:max-w-92.5 [&>p:not(:first-child)]:leading-[1.8] [&>p:not(:first-child)]:text-[#627268]">
         <p className="text-[10px] font-bold tracking-[.2em] text-[#586f60]">
           VAMOS CONVERSAR
         </p>
-        <h2 className={`${headingClass} my-[22px] min-[701px]:my-7`}>
+        <h2 className={`${headingClass} my-5.5 min-[701px]:my-7`}>
           Seu momento
           <br />
           <em className="font-normal text-[#697e6b]">começa aqui.</em>
@@ -36,7 +36,7 @@ const Contact = () => {
           parte da sua história.
         </p>
         <a
-          className="mt-[30px] flex items-center gap-3 text-base font-bold min-[701px]:mt-[42px]"
+          className="mt-7.5 flex items-center gap-3 text-base font-bold min-[701px]:mt-10.5"
           href={whatsapp}
           target="_blank"
           rel="noreferrer"
@@ -44,7 +44,7 @@ const Contact = () => {
           <WhatsappLogo size={23} /> {phoneDisplay} <ArrowUpRight size={17} />
         </a>
         <a
-          className={`${textLinkClass} mt-[30px] text-[#21483a]`}
+          className={`${textLinkClass} mt-7.5 text-[#21483a]`}
           href="https://www.instagram.com/p/DhEF9UkSYyQ/"
           target="_blank"
           rel="noreferrer"
@@ -53,13 +53,13 @@ const Contact = () => {
         </a>
       </div>
       <form
-        className="bg-white p-7 shadow-[0_20px_65px_rgba(23,59,47,.06)] max-[480px]:px-5 max-[480px]:py-6 min-[701px]:p-[clamp(28px,4vw,55px)] [&_h3]:font-display [&_h3]:text-[30px] [&_h3]:tracking-[-.035em] [&>p]:mt-[9px] [&>p]:text-[13px] [&>p]:leading-[1.6] [&>p]:text-[#586c5f]"
+        className="bg-white p-7 shadow-[0_20px_65px_rgba(23,59,47,.06)] max-[480px]:px-5 max-[480px]:py-6 min-[701px]:p-[clamp(28px,4vw,55px)] [&_h3]:font-display [&_h3]:text-[30px] [&_h3]:tracking-[-.035em] [&>p]:mt-2.25 [&>p]:text-[13px] [&>p]:leading-[1.6] [&>p]:text-[#586c5f]"
         noValidate
         onSubmit={handleSubmit(submitQuote)}
       >
         <h3>Conte sobre seu evento</h3>
         <p>Preencha os detalhes para conversar com a gente pelo WhatsApp.</p>
-        <div className="my-[30px] grid grid-cols-2 gap-x-[14px] gap-y-5 max-[480px]:grid-cols-1 min-[701px]:gap-x-[18px] min-[701px]:gap-y-[23px]">
+        <div className="my-7.5 grid grid-cols-2 gap-x-3.5 gap-y-5 max-[480px]:grid-cols-1 min-[701px]:gap-x-4.5 min-[701px]:gap-y-5.75">
           <label className={labelClass}>
             Seu nome <span className={optionalClass}>(obrigatório)</span>
             <input
@@ -110,12 +110,12 @@ const Contact = () => {
           </label>
         </div>
         <button
-          className="inline-flex min-h-[54px] w-full items-center justify-center gap-6 border-0 bg-[#153e30] px-[21px] text-[13px] font-bold text-white transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+          className="inline-flex min-h-13.5 w-full items-center justify-center gap-6 border-0 bg-[#153e30] px-5.25 text-[13px] font-bold text-white transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
           type="submit"
         >
           Enviar pelo WhatsApp <ArrowUpRight size={18} />
         </button>
-        <p className="!mt-[14px] text-center !text-[11px]">
+        <p className="mt-3.5! text-center text-[11px]!">
           A mensagem será preparada para você confirmar no WhatsApp.
         </p>
       </form>

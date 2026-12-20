@@ -6,21 +6,21 @@ const Events = () => {
   return (
     <section
       id="eventos"
-      className="scroll-mt-[85px] flex flex-col gap-[45px] px-[6%] py-[85px] min-[701px]:grid min-[701px]:grid-cols-2 min-[701px]:items-center min-[701px]:gap-[6%] min-[701px]:px-[7%] min-[701px]:py-[clamp(80px,10vw,150px)] min-[901px]:gap-[10%]"
+      className="scroll-mt-21.25 flex flex-col gap-11.25 px-[6%] py-21.25 min-[701px]:grid min-[701px]:grid-cols-2 min-[701px]:items-center min-[701px]:gap-[6%] min-[701px]:px-[7%] min-[701px]:py-[clamp(80px,10vw,150px)] min-[901px]:gap-[10%]"
     >
-      <div className="relative h-[110vw] max-h-[570px] min-[701px]:h-[550px] min-[701px]:max-h-[65vw] min-[901px]:h-[640px] [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_span]:absolute [&_span]:bottom-6 [&_span]:left-6 [&_span]:font-display [&_span]:text-xl [&_span]:italic [&_span]:text-white [&_span]:[text-shadow:0_1px_8px_#1d342b]">
+      <div className="relative h-[110vw] max-h-142.5 min-[701px]:h-137.5 min-[701px]:max-h-[65vw] min-[901px]:h-160 [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_span]:absolute [&_span]:bottom-6 [&_span]:left-6 [&_span]:font-display [&_span]:text-xl [&_span]:italic [&_span]:text-white [&_span]:[text-shadow:0_1px_8px_#1d342b]">
         <img
-          src={photo("cerimonia")}
+          src={photo("cerimonia-atual")}
           alt="Cerimônia de casamento vista do espaço dos músicos"
           loading="lazy"
         />
         <span>Uma trilha para cada história.</span>
       </div>
-      <div className="[&>p:not(:first-child)]:my-[22px] [&>p:not(:first-child)]:max-w-[430px] [&>p:not(:first-child)]:leading-[1.8] [&>p:not(:first-child)]:text-[#627268] min-[701px]:[&>p:not(:first-child)]:my-[30px]">
+      <div className="[&>p:not(:first-child)]:my-5.5 [&>p:not(:first-child)]:max-w-107.5 [&>p:not(:first-child)]:leading-[1.8] [&>p:not(:first-child)]:text-[#627268] min-[701px]:[&>p:not(:first-child)]:my-7.5">
         <p className="text-[10px] font-bold tracking-[.2em] text-[#586f60]">
           PARA CELEBRAR
         </p>
-        <h2 className={`${headingClass} mt-[25px]`}>
+        <h2 className={`${headingClass} mt-6.25`}>
           Uma ocasião especial
           <br />
           <em className="font-normal text-[#697e6b]">merece ser sentida.</em>
