@@ -1,4 +1,4 @@
-import { textLinkClass } from "../lib/styles";
+import { headingClass, textLinkClass } from "../lib/styles";
 import { ArrowUpRight, MusicNotes } from "@phosphor-icons/react";
 import { portfolioUrl } from "../lib/site";
 
@@ -9,16 +9,16 @@ const About = () => {
       className="scroll-mt-[85px] px-[6%] py-[85px] min-[701px]:grid min-[701px]:grid-cols-[20%_1fr] min-[701px]:gap-[30px] min-[701px]:px-[7%] min-[701px]:py-[clamp(80px,10vw,150px)] min-[901px]:grid-cols-[25%_1fr]"
     >
       <div className="mb-[35px] flex items-center justify-between text-[#91a99b] min-[701px]:mb-0 min-[701px]:flex-col min-[701px]:items-start min-[701px]:justify-start min-[701px]:gap-[45px]">
-        <p className="text-[10px] font-bold tracking-[.2em] text-[#72867a]">
+        <p className="text-[10px] font-bold tracking-[.2em] text-[#586f60]">
           O ENCONTRO
         </p>
         <MusicNotes size={32} weight="thin" />
       </div>
-      <div className="[&_h2]:font-display [&_h2]:text-[clamp(42px,10vw,64px)] [&_h2]:leading-[1.08] [&_h2]:tracking-[-.035em] [&_h2_em]:font-normal [&_h2_em]:text-[#8c9f89] min-[701px]:[&_h2]:text-[clamp(43px,5.4vw,78px)]">
-        <h2>
+      <div className="">
+        <h2 className={`${headingClass}`}>
           Entre cordas e teclas,
           <br />
-          <em>nasce o Intermezzo.</em>
+          <em className="font-normal text-[#697e6b]">nasce o Intermezzo.</em>
         </h2>
         <div className="my-7 grid max-w-[750px] grid-cols-1 gap-[14px] text-[15px] leading-[1.8] text-[#627268] min-[701px]:my-9 min-[701px]:grid-cols-2 min-[701px]:gap-10">
           <p>

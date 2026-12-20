@@ -1,5 +1,5 @@
-import { textLinkClass } from "../lib/styles";
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
+import { headingClass, textLinkClass } from "../lib/styles";
+import { ArrowRight } from "@phosphor-icons/react";
 import { photo } from "../lib/site";
 
 const Events = () => {
@@ -16,14 +16,14 @@ const Events = () => {
         />
         <span>Uma trilha para cada história.</span>
       </div>
-      <div className="[&_h2]:mt-[25px] [&_h2]:font-display [&_h2]:text-[clamp(42px,10vw,64px)] [&_h2]:leading-[1.08] [&_h2]:tracking-[-.035em] [&_h2_em]:font-normal [&_h2_em]:text-[#8c9f89] [&>p:not(:first-child)]:my-[22px] [&>p:not(:first-child)]:max-w-[430px] [&>p:not(:first-child)]:leading-[1.8] [&>p:not(:first-child)]:text-[#627268] min-[701px]:[&_h2]:text-[clamp(43px,5.4vw,78px)] min-[701px]:[&>p:not(:first-child)]:my-[30px]">
-        <p className="text-[10px] font-bold tracking-[.2em] text-[#72867a]">
+      <div className="[&>p:not(:first-child)]:my-[22px] [&>p:not(:first-child)]:max-w-[430px] [&>p:not(:first-child)]:leading-[1.8] [&>p:not(:first-child)]:text-[#627268] min-[701px]:[&>p:not(:first-child)]:my-[30px]">
+        <p className="text-[10px] font-bold tracking-[.2em] text-[#586f60]">
           PARA CELEBRAR
         </p>
-        <h2>
+        <h2 className={`${headingClass} mt-[25px]`}>
           Uma ocasião especial
           <br />
-          <em>merece ser sentida.</em>
+          <em className="font-normal text-[#697e6b]">merece ser sentida.</em>
         </h2>
         <p>
           Da chegada dos convidados ao último abraço, a música acompanha cada
@@ -32,15 +32,12 @@ const Events = () => {
         <div className="my-9 border-t border-[#ccd6cd] [&_div]:flex [&_div]:items-center [&_div]:justify-between [&_div]:gap-2.5 [&_div]:border-b [&_div]:border-[#ccd6cd] [&_div]:py-5 [&_div]:text-sm">
           <div>
             <span>Casamentos e renovações de votos</span>
-            <ArrowUpRight size={18} />
           </div>
           <div>
             <span>Festas de 15 anos e recepções</span>
-            <ArrowUpRight size={18} />
           </div>
           <div>
             <span>Inaugurações e outros eventos</span>
-            <ArrowUpRight size={18} />
           </div>
         </div>
         <a href="#contato" className={`${textLinkClass} text-[#21483a]`}>

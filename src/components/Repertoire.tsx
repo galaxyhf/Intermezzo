@@ -1,3 +1,4 @@
+import { headingClass } from "../lib/styles";
 import { ArrowUpRight, MusicNotes } from "@phosphor-icons/react";
 
 const Repertoire = () => {
@@ -12,11 +13,11 @@ const Repertoire = () => {
         </p>
         <MusicNotes size={40} weight="thin" />
       </div>
-      <div className="mt-[50px] grid gap-[30px] min-[701px]:mt-[85px] min-[701px]:grid-cols-[1.3fr_1fr] min-[701px]:items-end min-[701px]:gap-[8%] [&_h2]:font-display [&_h2]:text-[clamp(42px,10vw,64px)] [&_h2]:leading-[1.08] [&_h2]:tracking-[-.035em] [&_h2_em]:font-normal [&_h2_em]:text-[#6e8c7a] [&_p]:mb-[30px] [&_p]:max-w-[430px] [&_p]:leading-[1.85] [&_p]:text-[#506a5c] min-[701px]:[&_h2]:text-[clamp(43px,5.4vw,78px)]">
-        <h2>
+      <div className="mt-[50px] grid gap-[30px] min-[701px]:mt-[85px] min-[701px]:grid-cols-[1.3fr_1fr] min-[701px]:items-end min-[701px]:gap-[8%] [&_p]:mb-[30px] [&_p]:max-w-[430px] [&_p]:leading-[1.85] [&_p]:text-[#506a5c]">
+        <h2 className={`${headingClass}`}>
           Cada momento tem
           <br />
-          <em>uma melodia.</em>
+          <em className="font-normal text-[#5b7765]">uma melodia.</em>
         </h2>
         <div>
           <p>

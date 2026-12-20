@@ -19,11 +19,11 @@ const App = () => {
   return (
     <>
       <motion.div
-        className="fixed top-0 left-0 z-[100] h-[3px] w-full origin-left bg-[#c9b78c]"
+        className="fixed top-0 left-0 z-100 h-[3px] w-full origin-left bg-[#c9b78c]"
         style={{ scaleX: reducedMotion ? 0 : progress }}
       />
       <a
-        className="fixed -top-20 left-2.5 z-[101] bg-white p-3 focus:top-2"
+        className="fixed -top-20 left-2.5 z-101 bg-white p-3 focus:top-2"
         href="#inicio"
       >
         Pular para o conteúdo

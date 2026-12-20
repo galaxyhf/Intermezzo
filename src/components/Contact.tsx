@@ -1,8 +1,12 @@
-import { textLinkClass } from "../lib/styles";
+import { headingClass, textLinkClass } from "../lib/styles";
 import { useForm } from "react-hook-form";
 import { ArrowUpRight, WhatsappLogo } from "@phosphor-icons/react";
-import { events, whatsapp } from "../lib/site";
-import type { Quote } from "../lib/site";
+import { events, phoneDisplay, whatsapp } from "../lib/site";
+import { buildQuoteUrl, type Quote } from "../lib/quote";
+
+const labelClass = "flex flex-col gap-2 text-xs font-bold";
+const fieldClass = "w-full rounded-none border-0 border-b border-[#cbd5ce] bg-transparent py-3 text-[13px] font-normal";
+const optionalClass = "font-normal text-[#5b6d61]";
 
 const Contact = () => {
   const {
@@ -11,32 +15,21 @@ const Contact = () => {
     formState: { errors },
   } = useForm<Quote>();
   const submitQuote = (values: Quote) => {
-    const lines = [
-      `Olá, Trio Intermezzo! Meu nome é ${values.name} e gostaria de conversar sobre meu evento.`,
-      `Evento: ${values.event}`,
-      values.date && `Data: ${values.date.split("-").reverse().join("/")}`,
-      values.location && `Local: ${values.location}`,
-      values.details && `Detalhes: ${values.details}`,
-    ].filter(Boolean);
-    window.open(
-      `${whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    window.open(buildQuoteUrl(values), "_blank", "noopener,noreferrer");
   };
   return (
     <section
       id="contato"
       className="grid scroll-mt-[85px] gap-[50px] bg-[#f8f7f0] px-[6%] py-[85px] min-[701px]:grid-cols-2 min-[701px]:gap-[5%] min-[701px]:px-[7%] min-[701px]:py-[clamp(80px,10vw,150px)] min-[901px]:gap-[10%]"
     >
-      <div className="[&_h2]:my-[22px] [&_h2]:font-display [&_h2]:text-[clamp(42px,10vw,64px)] [&_h2]:leading-[1.08] [&_h2]:tracking-[-.035em] [&_h2_em]:font-normal [&_h2_em]:text-[#8c9f89] [&>p:not(:first-child)]:max-w-[370px] [&>p:not(:first-child)]:leading-[1.8] [&>p:not(:first-child)]:text-[#627268] min-[701px]:[&_h2]:my-7 min-[701px]:[&_h2]:text-[clamp(43px,5.4vw,78px)]">
-        <p className="text-[10px] font-bold tracking-[.2em] text-[#72867a]">
+      <div className="[&>p:not(:first-child)]:max-w-[370px] [&>p:not(:first-child)]:leading-[1.8] [&>p:not(:first-child)]:text-[#627268]">
+        <p className="text-[10px] font-bold tracking-[.2em] text-[#586f60]">
           VAMOS CONVERSAR
         </p>
-        <h2>
+        <h2 className={`${headingClass} my-[22px] min-[701px]:my-7`}>
           Seu momento
           <br />
-          <em>começa aqui.</em>
+          <em className="font-normal text-[#697e6b]">começa aqui.</em>
         </h2>
         <p>
           Conte um pouco sobre o que você está planejando. Vamos adorar fazer
@@ -48,7 +41,7 @@ const Contact = () => {
           target="_blank"
           rel="noreferrer"
         >
-          <WhatsappLogo size={23} /> (21) 97450-3249 <ArrowUpRight size={17} />
+          <WhatsappLogo size={23} /> {phoneDisplay} <ArrowUpRight size={17} />
         </a>
         <a
           className={`${textLinkClass} mt-[30px] text-[#21483a]`}
@@ -60,26 +53,33 @@ const Contact = () => {
         </a>
       </div>
       <form
-        className="bg-white p-7 shadow-[0_20px_65px_rgba(23,59,47,.06)] max-[390px]:px-5 max-[390px]:py-6 min-[701px]:p-[clamp(28px,4vw,55px)] [&_h3]:font-display [&_h3]:text-[30px] [&_h3]:tracking-[-.035em] [&>p]:mt-[9px] [&>p]:text-[13px] [&>p]:leading-[1.6] [&>p]:text-[#75857a]"
+        className="bg-white p-7 shadow-[0_20px_65px_rgba(23,59,47,.06)] max-[480px]:px-5 max-[480px]:py-6 min-[701px]:p-[clamp(28px,4vw,55px)] [&_h3]:font-display [&_h3]:text-[30px] [&_h3]:tracking-[-.035em] [&>p]:mt-[9px] [&>p]:text-[13px] [&>p]:leading-[1.6] [&>p]:text-[#586c5f]"
+        noValidate
         onSubmit={handleSubmit(submitQuote)}
       >
         <h3>Conte sobre seu evento</h3>
         <p>Preencha os detalhes para conversar com a gente pelo WhatsApp.</p>
-        <div className="my-[30px] grid grid-cols-2 gap-x-[14px] gap-y-5 max-[390px]:grid-cols-1 min-[701px]:gap-x-[18px] min-[701px]:gap-y-[23px] [&_label]:flex [&_label]:flex-col [&_label]:gap-2 [&_label]:text-xs [&_label]:font-bold [&_label_span]:font-normal [&_label_span]:text-[#8c9990] [&_input]:w-full [&_input]:rounded-none [&_input]:border-0 [&_input]:border-b [&_input]:border-[#cbd5ce] [&_input]:bg-transparent [&_input]:py-3 [&_input]:text-[13px] [&_input]:font-normal [&_select]:w-full [&_select]:rounded-none [&_select]:border-0 [&_select]:border-b [&_select]:border-[#cbd5ce] [&_select]:bg-transparent [&_select]:py-3 [&_select]:text-[13px] [&_select]:font-normal [&_textarea]:w-full [&_textarea]:resize-y [&_textarea]:rounded-none [&_textarea]:border-0 [&_textarea]:border-b [&_textarea]:border-[#cbd5ce] [&_textarea]:bg-transparent [&_textarea]:py-3 [&_textarea]:text-[13px] [&_textarea]:font-normal [&_small]:text-[#a33535]">
-          <label>
-            Seu nome{" "}
+        <div className="my-[30px] grid grid-cols-2 gap-x-[14px] gap-y-5 max-[480px]:grid-cols-1 min-[701px]:gap-x-[18px] min-[701px]:gap-y-[23px]">
+          <label className={labelClass}>
+            Seu nome <span className={optionalClass}>(obrigatório)</span>
             <input
+              className={fieldClass}
               placeholder="Como podemos chamar você?"
-              {...register("name", { required: true })}
+              {...register("name", { validate: (value) => value.trim().length > 0 })}
+              aria-required="true"
+              aria-describedby={errors.name ? "name-error" : undefined}
               aria-invalid={!!errors.name}
             />
-            {errors.name && <small>Informe seu nome.</small>}
+            {errors.name && <small className="text-[#a33535]" id="name-error">Informe seu nome.</small>}
           </label>
-          <label>
-            Tipo de evento{" "}
+          <label className={labelClass}>
+            Tipo de evento <span className={optionalClass}>(obrigatório)</span>
             <select
+              className={fieldClass}
               defaultValue=""
               {...register("event", { required: true })}
+              aria-required="true"
+              aria-describedby={errors.event ? "event-error" : undefined}
               aria-invalid={!!errors.event}
             >
               <option value="" disabled>
@@ -89,19 +89,20 @@ const Contact = () => {
                 <option key={event}>{event}</option>
               ))}
             </select>
-            {errors.event && <small>Selecione uma ocasião.</small>}
+            {errors.event && <small className="text-[#a33535]" id="event-error">Selecione uma ocasião.</small>}
           </label>
-          <label>
-            Data <span>(opcional)</span>
-            <input type="date" {...register("date")} />
+          <label className={labelClass}>
+            Data <span className={optionalClass}>(opcional)</span>
+            <input className={fieldClass} type="date" {...register("date")} />
           </label>
-          <label>
-            Local <span>(opcional)</span>
-            <input placeholder="Cidade ou espaço" {...register("location")} />
+          <label className={labelClass}>
+            Local <span className={optionalClass}>(opcional)</span>
+            <input className={fieldClass} placeholder="Cidade ou espaço" {...register("location")} />
           </label>
-          <label className="col-span-full">
-            Conte um pouco mais <span>(opcional)</span>
+          <label className={`${labelClass} col-span-full`}>
+            Conte um pouco mais <span className={optionalClass}>(opcional)</span>
             <textarea
+              className={`${fieldClass} resize-y`}
               rows={3}
               placeholder="O que você imaginou para esse dia?"
               {...register("details")}

@@ -25,9 +25,9 @@ const Hero = () => {
             Música instrumental ao vivo para acompanhar histórias, encontros e
             celebrações inesquecíveis.
           </p>
-          <div className="mt-[30px] flex flex-wrap items-center gap-6 max-[390px]:flex-col max-[390px]:items-start min-[701px]:mt-[42px] min-[701px]:gap-[30px]">
+          <div className="mt-[30px] flex flex-wrap items-center gap-6 max-[480px]:flex-col max-[480px]:items-start min-[701px]:mt-[42px] min-[701px]:gap-[30px]">
             <a
-              className="inline-flex min-h-[54px] items-center justify-center gap-6 border border-transparent bg-[#f5f3eb] px-[21px] text-[13px] font-bold text-[#173b2f] transition-transform hover:-translate-y-0.5 max-[390px]:w-full motion-reduce:transition-none"
+              className="inline-flex min-h-[54px] items-center justify-center gap-6 border border-transparent bg-[#f5f3eb] px-[21px] text-[13px] font-bold text-[#173b2f] transition-transform hover:-translate-y-0.5 max-[480px]:w-full motion-reduce:transition-none"
               href="#contato"
             >
               Conte sobre seu evento <ArrowUpRight size={18} />
