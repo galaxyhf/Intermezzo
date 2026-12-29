@@ -1,33 +1,33 @@
 import { CaretLeft, CaretRight, Pause, Play } from "@phosphor-icons/react";
 import { useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import { photo } from "../lib/site";
-import { photoCaptionClass } from "../lib/styles";
-
-type Photo = { name: string; alt: string; caption: string };
+import { useCallback, useEffect, useState } from "react";
+import LiquidDrag, { type Photo } from "./LiquidDrag";
 
 type CarouselProps = { items: Photo[] };
 
 const Carousel = ({ items }: CarouselProps) => {
-  const [active, setActive] = useState(0);
+  const [{ active, direction }, setSlide] = useState({ active: 0, direction: 1 });
   const [paused, setPaused] = useState(false);
-  const [interacting, setInteracting] = useState(false);
-  const touchStart = useRef<number | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const reducedMotion = useReducedMotion();
-  const automatic = !paused && !interacting && !reducedMotion;
+  const automatic = !dragging && !paused && !hovered && !focused && !reducedMotion;
+
+  const move = useCallback((step: number) => {
+    setSlide(({ active }) => ({
+      active: (active + step + items.length) % items.length,
+      direction: Math.sign(step),
+    }));
+  }, [items.length]);
 
   useEffect(() => {
     if (!automatic || items.length < 2) return;
     const timer = window.setInterval(() => {
-      if (!document.hidden)
-        setActive((current) => (current + 1) % items.length);
-    }, 6000);
+      if (!document.hidden) move(1);
+    }, 4000);
     return () => window.clearInterval(timer);
-  }, [automatic, items.length]);
-
-  const move = (direction: number) => {
-    setActive((current) => (current + direction + items.length) % items.length);
-  };
+  }, [automatic, items.length, move, active]);
 
   if (items.length === 0) return null;
 
@@ -36,13 +36,13 @@ const Carousel = ({ items }: CarouselProps) => {
       role="region"
       aria-roledescription="carrossel"
       aria-label="Fotos de eventos"
-      className="mx-auto w-full max-w-155"
-      onMouseEnter={() => setInteracting(true)}
-      onMouseLeave={() => setInteracting(false)}
-      onFocusCapture={() => setInteracting(true)}
+      className="mx-auto w-full max-w-[640px]"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget))
-          setInteracting(false);
+          setFocused(false);
       }}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -51,53 +51,24 @@ const Carousel = ({ items }: CarouselProps) => {
         }
       }}
     >
-      <div
-        className="overflow-hidden rounded-xl"
-        onTouchStart={(event) => {
-          touchStart.current = event.touches[0].clientX;
-        }}
-        onTouchEnd={(event) => {
-          if (touchStart.current === null) return;
-          const distance = event.changedTouches[0].clientX - touchStart.current;
-          if (Math.abs(distance) > 50) move(distance < 0 ? 1 : -1);
-          touchStart.current = null;
-        }}
-      >
-        <div
-          className="flex motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out"
-          style={{ transform: `translateX(-${active * 100}%)` }}
-          aria-live={automatic ? "off" : "polite"}
-        >
-          {items.map(({ name, alt, caption }, index) => (
-            <figure
-              key={name}
-              role="group"
-              aria-roledescription="foto"
-              aria-label={`${index + 1} de ${items.length}`}
-              aria-hidden={index !== active}
-              className="relative aspect-4/3 w-full shrink-0 min-[701px]:aspect-3/2"
-            >
-              <img
-                src={photo(name)}
-                alt={alt}
-                loading="lazy"
-                draggable={false}
-                className="h-full w-full object-cover"
-              />
-              <figcaption className={photoCaptionClass}>{caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
+      <LiquidDrag
+        items={items}
+        active={active}
+        direction={direction}
+        automatic={automatic}
+        reducedMotion={Boolean(reducedMotion)}
+        onMove={move}
+        onDragging={setDragging}
+      />
       {items.length > 1 && (
-        <div className="mt-4 flex items-center justify-center gap-1 text-[#21483a]">
+        <div className="mt-5 flex items-center justify-center gap-1 text-[#21483a]">
           <button
             type="button"
             onClick={() => move(-1)}
             aria-label="Foto anterior"
             className="group grid size-11 place-items-center rounded-full"
           >
-            <span className="grid size-8 place-items-center rounded-full bg-[#f9faf6] shadow-[inset_0_0_0_1px_#193a3014,0_4px_10px_-5px_#193a3040] transition-[filter,transform] group-hover:brightness-95 group-active:scale-90 motion-reduce:transition-none">
+            <span className="grid size-8 place-items-center rounded-full bg-[#21483a] text-white transition-[filter,transform] group-hover:brightness-125 group-active:scale-90 motion-reduce:transition-none">
               <CaretLeft size={16} weight="bold" />
             </span>
           </button>
@@ -106,7 +77,7 @@ const Carousel = ({ items }: CarouselProps) => {
               <button
                 key={item.name}
                 type="button"
-                onClick={() => setActive(index)}
+                onClick={() => move(index - active)}
                 aria-label={`Ir para foto ${index + 1}`}
                 aria-current={index === active ? "true" : undefined}
                 className="group grid size-7 place-items-center"
@@ -123,7 +94,7 @@ const Carousel = ({ items }: CarouselProps) => {
             aria-label="Próxima foto"
             className="group grid size-11 place-items-center rounded-full"
           >
-            <span className="grid size-8 place-items-center rounded-full bg-[#f9faf6] shadow-[inset_0_0_0_1px_#193a3014,0_4px_10px_-5px_#193a3040] transition-[filter,transform] group-hover:brightness-95 group-active:scale-90 motion-reduce:transition-none">
+            <span className="grid size-8 place-items-center rounded-full bg-[#21483a] text-white transition-[filter,transform] group-hover:brightness-125 group-active:scale-90 motion-reduce:transition-none">
               <CaretRight size={16} weight="bold" />
             </span>
           </button>
