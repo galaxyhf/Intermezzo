@@ -12,7 +12,7 @@ const Hero = () => {
   return (
     <section className="flex flex-col bg-forest pt-18.5 text-[#f7f5eb] min-[701px]:grid min-[701px]:grid-cols-[1fr_45%] min-[701px]:pt-22 min-[901px]:min-h-screen min-[901px]:grid-cols-[1fr_48%]">
       <div
-        className="relative isolate flex flex-col justify-between overflow-hidden px-[6%] pt-17.5 pb-6.25 min-[701px]:pt-[clamp(70px,8vw,130px)] min-[701px]:pr-[8%] min-[701px]:pb-8 min-[701px]:pl-[9%] min-[901px]:pl-[12%]"
+        className="relative isolate flex flex-col justify-between overflow-clip px-[6%] pt-17.5 pb-6.25 min-[701px]:pt-[clamp(70px,8vw,130px)] min-[701px]:pr-[8%] min-[701px]:pb-8 min-[701px]:pl-[9%] min-[901px]:pl-[12%]"
         onPointerMove={({ pointerType, currentTarget, clientX, clientY }) => {
           if (reducedMotion || pointerType !== "mouse") return;
           const bounds = currentTarget.getBoundingClientRect();

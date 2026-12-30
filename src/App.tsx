@@ -1,4 +1,6 @@
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { useEffect } from "react";
+import Lenis from "lenis";
+import { motion, useReducedMotion, useScroll } from "motion/react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -12,16 +14,22 @@ import Footer from "./components/Footer";
 const App = () => {
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  useEffect(() => {
+    if (reducedMotion) return;
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.12,
+      anchors: true,
+      smoothKeyboard: true,
+    });
+    return () => lenis.destroy();
+  }, [reducedMotion]);
+
   return (
     <>
       <motion.div
         className="fixed top-0 left-0 z-100 h-0.75 w-full origin-left bg-[#c9b78c]"
-        style={{ scaleX: reducedMotion ? 0 : progress }}
+        style={{ scaleX: reducedMotion ? 0 : scrollYProgress }}
       />
       <a
         className="fixed -top-20 left-2.5 z-101 bg-white p-3 focus:top-2"

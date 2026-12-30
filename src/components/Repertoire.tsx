@@ -5,7 +5,7 @@ const Repertoire = () => {
   return (
     <section
       id="repertorio"
-      className="relative scroll-mt-21.25 overflow-hidden bg-[#dce6d9] px-[6%] py-21.25 text-[#163d30] min-[701px]:px-[7%] min-[701px]:py-[clamp(80px,10vw,150px)]"
+      className="relative scroll-mt-21.25 overflow-clip bg-[#dce6d9] px-[6%] py-21.25 text-[#163d30] min-[701px]:px-[7%] min-[701px]:py-[clamp(80px,10vw,150px)]"
     >
       <div className="flex items-center justify-between text-[#799686] [&_p]:text-[#59766a]">
         <p className="text-[10px] font-bold tracking-[.2em] text-[#c0cdbb]">

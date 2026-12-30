@@ -18,6 +18,8 @@ O formulário prepara uma mensagem no WhatsApp; a pessoa confirma o envio no apl
 
 ## Animações
 
+O Lenis suaviza a rolagem com mouse, teclado e links internos. O toque usa a rolagem nativa. Títulos, parágrafos e nomes dos integrantes entram e saem conforme a posição na tela. Com movimento reduzido, a página usa rolagem nativa e textos estáticos.
+
 O registro do React Bits está configurado em `components.json`. A abertura adapta SpotlightCard, ShinyText e Magnet com Motion e CSS. Os títulos e a foto da cerimônia usam animações de rolagem inspiradas em FadeContent e AnimatedContent, com exibição estática quando o navegador não oferece suporte. Os efeitos respeitam a preferência por movimento reduzido.
 
 ## Publicação

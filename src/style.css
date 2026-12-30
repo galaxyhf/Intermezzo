@@ -7,9 +7,6 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
   body {
     @apply bg-[#f5f3eb] font-sans text-[#193a30];
     font-synthesis: none;
@@ -20,11 +17,6 @@
   }
   button {
     cursor: pointer;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 }
 
@@ -59,10 +51,15 @@
       animation-range: entry 0% entry 80%;
     }
 
-    main h2 {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
+    main :is(h1, h2, p, section[aria-label="Integrantes do trio"] > div):not(form *) {
+      animation: reveal auto linear both;
+      animation-timeline: view(80px 6%);
+    }
+
+    main section:first-child :is(h1, p) {
+      animation-timeline: view(80px 0);
+      animation-range: exit 0% exit 100%;
+      animation-name: leave;
     }
   }
 }
@@ -77,8 +74,24 @@
 }
 
 @keyframes reveal {
-  from {
-    opacity: 0.45;
-    transform: translateY(12px);
+  0% {
+    opacity: 0;
+    translate: 0 32px;
+    animation-timing-function: ease-out;
+  }
+  25%, 85% {
+    opacity: 1;
+    translate: none;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    translate: 0 -10px;
   }
 }
