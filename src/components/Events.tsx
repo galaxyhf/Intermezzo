@@ -11,6 +11,7 @@ const Events = () => {
       <figure className="relative">
         <div className="h-[110vw] max-h-142.5 min-[701px]:h-137.5 min-[701px]:max-h-[65vw] min-[901px]:h-160 [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
           <img
+            className="ceremony-photo"
             src={photo("cerimonia-atual")}
             alt="Cerimônia de casamento vista do espaço dos músicos"
             loading="lazy"

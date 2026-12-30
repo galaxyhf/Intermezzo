@@ -27,3 +27,58 @@
     }
   }
 }
+
+.hero-light {
+  background: radial-gradient(ellipse closest-side, #d6bd8033, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    .hero-arrow {
+      transition: transform 220ms ease-out;
+    }
+
+    a:hover .hero-arrow {
+      transform: translate(var(--arrow-x, 0px), var(--arrow-y, 0px));
+    }
+  }
+
+  @supports (background-clip: text) {
+    .hero-shine {
+      background: linear-gradient(110deg, #c7d3bc 40%, #fff0c8 50%, #c7d3bc 60%) 100% / 300% 100%;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 1.6s ease-in-out 0.6s;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .ceremony-photo {
+      animation: uncover ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    main h2 {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+@keyframes uncover {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes shine {
+  to { background-position: 0%; }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0.45;
+    transform: translateY(12px);
+  }
+}

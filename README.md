@@ -16,6 +16,10 @@ npm run build
 
 O formulário prepara uma mensagem no WhatsApp; a pessoa confirma o envio no aplicativo. O telefone e as opções de eventos estão em `src/lib/site.ts`, e a mensagem é montada em `src/lib/quote.ts`. O PDF e as imagens estão em `public/`.
 
+## Animações
+
+O registro do React Bits está configurado em `components.json`. A abertura adapta SpotlightCard, ShinyText e Magnet com Motion e CSS. Os títulos e a foto da cerimônia usam animações de rolagem inspiradas em FadeContent e AnimatedContent, com exibição estática quando o navegador não oferece suporte. Os efeitos respeitam a preferência por movimento reduzido.
+
 ## Publicação
 
 No Vercel, importe o repositório, use `npm run build` e `dist` como diretório de saída. O projeto usa caminhos relativos para permitir hospedagem em subdiretórios, incluindo GitHub Pages.
