@@ -37,7 +37,8 @@
 
   @supports (background-clip: text) {
     .hero-shine {
-      background: linear-gradient(110deg, #c7d3bc 40%, #fff0c8 50%, #c7d3bc 60%) 100% / 300% 100%;
+      background: linear-gradient(110deg, #c7d3bc 40%, #fff0c8 50%, #c7d3bc 60%)
+        100% / 300% 100%;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: shine 1.6s ease-in-out 0.6s;
@@ -51,7 +52,10 @@
       animation-range: entry 0% entry 80%;
     }
 
-    main :is(h1, h2, p, section[aria-label="Integrantes do trio"] > div):not(form *) {
+    main
+      :is(h1, h2, p, section[aria-label="Integrantes do trio"] > div):not(
+        form *
+      ) {
       animation: reveal auto linear both;
       animation-timeline: view(80px 6%);
     }
@@ -65,12 +69,18 @@
 }
 
 @keyframes uncover {
-  from { clip-path: inset(100% 0 0); }
-  to { clip-path: inset(0); }
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 
 @keyframes shine {
-  to { background-position: 0%; }
+  to {
+    background-position: 0%;
+  }
 }
 
 @keyframes reveal {
@@ -79,7 +89,8 @@
     translate: 0 32px;
     animation-timing-function: ease-out;
   }
-  25%, 85% {
+  25%,
+  85% {
     opacity: 1;
     translate: none;
   }

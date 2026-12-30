@@ -6,20 +6,27 @@ import LiquidDrag, { type Photo } from "./LiquidDrag";
 type CarouselProps = { items: Photo[] };
 
 const Carousel = ({ items }: CarouselProps) => {
-  const [{ active, direction }, setSlide] = useState({ active: 0, direction: 1 });
+  const [{ active, direction }, setSlide] = useState({
+    active: 0,
+    direction: 1,
+  });
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [dragging, setDragging] = useState(false);
   const reducedMotion = useReducedMotion();
-  const automatic = !dragging && !paused && !hovered && !focused && !reducedMotion;
+  const automatic =
+    !dragging && !paused && !hovered && !focused && !reducedMotion;
 
-  const move = useCallback((step: number) => {
-    setSlide(({ active }) => ({
-      active: (active + step + items.length) % items.length,
-      direction: Math.sign(step),
-    }));
-  }, [items.length]);
+  const move = useCallback(
+    (step: number) => {
+      setSlide(({ active }) => ({
+        active: (active + step + items.length) % items.length,
+        direction: Math.sign(step),
+      }));
+    },
+    [items.length],
+  );
 
   useEffect(() => {
     if (!automatic || items.length < 2) return;

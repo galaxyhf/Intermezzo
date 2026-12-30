@@ -66,12 +66,11 @@ void main() {
   fragColor = vec4(color, 1.0);
 }`;
 
-
 const makeProgram = (gl: WebGL2RenderingContext) => {
   const program = gl.createProgram()!;
   for (const [type, source] of [
     [gl.VERTEX_SHADER, vertex],
-    [gl.FRAGMENT_SHADER, fragment]
+    [gl.FRAGMENT_SHADER, fragment],
   ] as const) {
     const shader = gl.createShader(type)!;
     gl.shaderSource(shader, source);
@@ -89,7 +88,11 @@ const makeProgram = (gl: WebGL2RenderingContext) => {
 };
 
 export const createLiquidRenderer = (canvas: HTMLCanvasElement) => {
-  const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
+  const gl = canvas.getContext("webgl2", {
+    alpha: false,
+    antialias: false,
+    depth: false,
+  });
   if (!gl) return null;
   const program = makeProgram(gl);
   if (!program) return null;
@@ -117,16 +120,36 @@ export const createLiquidRenderer = (canvas: HTMLCanvasElement) => {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        image,
+      );
     }
-    const ratio = (canvas.width / canvas.height) / (image.naturalWidth / image.naturalHeight);
+    const ratio =
+      canvas.width / canvas.height / (image.naturalWidth / image.naturalHeight);
     const anchorY = Number(image.dataset.positionY ?? 50) / 100;
-    gl.uniform3f(crops[unit], Math.min(1, ratio), Math.min(1, 1 / ratio), anchorY);
+    gl.uniform3f(
+      crops[unit],
+      Math.min(1, ratio),
+      Math.min(1, 1 / ratio),
+      anchorY,
+    );
     return true;
   };
 
-  const draw = (from: HTMLImageElement, to: HTMLImageElement, value: number, speed: number, y: number) => {
-    if (!from.naturalWidth || !to.naturalWidth || gl.isContextLost()) return false;
+  const draw = (
+    from: HTMLImageElement,
+    to: HTMLImageElement,
+    value: number,
+    speed: number,
+    y: number,
+  ) => {
+    if (!from.naturalWidth || !to.naturalWidth || gl.isContextLost())
+      return false;
     const scale = Math.min(window.devicePixelRatio, 1.5);
     const width = Math.round(canvas.clientWidth * scale);
     const height = Math.round(canvas.clientHeight * scale);

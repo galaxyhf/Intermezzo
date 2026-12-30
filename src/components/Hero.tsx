@@ -1,5 +1,10 @@
 import { textLinkClass } from "../lib/styles";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
 import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react";
 import { photo } from "../lib/site";
 
@@ -50,14 +55,26 @@ const Hero = () => {
             <a
               className="inline-flex min-h-13.5 items-center justify-center gap-6 border border-transparent bg-[#f5f3eb] px-5.25 text-[13px] font-bold text-[#173b2f] transition-transform hover:-translate-y-0.5 max-[480px]:w-full motion-reduce:transition-none"
               href="#contato"
-              onPointerMove={({ pointerType, currentTarget, clientX, clientY }) => {
+              onPointerMove={({
+                pointerType,
+                currentTarget,
+                clientX,
+                clientY,
+              }) => {
                 if (reducedMotion || pointerType !== "mouse") return;
                 const bounds = currentTarget.getBoundingClientRect();
-                currentTarget.style.setProperty("--arrow-x", `${(clientX - bounds.x - bounds.width / 2) * 0.04}px`);
-                currentTarget.style.setProperty("--arrow-y", `${(clientY - bounds.y - bounds.height / 2) * 0.15}px`);
+                currentTarget.style.setProperty(
+                  "--arrow-x",
+                  `${(clientX - bounds.x - bounds.width / 2) * 0.04}px`,
+                );
+                currentTarget.style.setProperty(
+                  "--arrow-y",
+                  `${(clientY - bounds.y - bounds.height / 2) * 0.15}px`,
+                );
               }}
             >
-              Conte sobre seu evento <ArrowUpRight className="hero-arrow" size={18} />
+              Conte sobre seu evento{" "}
+              <ArrowUpRight className="hero-arrow" size={18} />
             </a>
             <a className={`${textLinkClass} text-[#e4eadf]`} href="#trio">
               Conheça o trio <ArrowDown size={16} />

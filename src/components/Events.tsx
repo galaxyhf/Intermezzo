@@ -18,7 +18,7 @@ const Events = () => {
           />
         </div>
         <figcaption className={photoCaptionClass}>
-          Casamento da Raissa e do Valdinei
+          Casamento
         </figcaption>
       </figure>
       <div className="[&>p:not(:first-child)]:my-5.5 [&>p:not(:first-child)]:max-w-107.5 [&>p:not(:first-child)]:leading-[1.8] [&>p:not(:first-child)]:text-[#627268] min-[701px]:[&>p:not(:first-child)]:my-7.5">

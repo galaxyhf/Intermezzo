@@ -4,7 +4,12 @@ import { createLiquidRenderer } from "../lib/liquid-renderer";
 import { photo } from "../lib/site";
 import { photoCaptionClass } from "../lib/styles";
 
-export type Photo = { name: string; alt: string; caption: string; positionY?: number };
+export type Photo = {
+  name: string;
+  alt: string;
+  caption: string;
+  positionY?: number;
+};
 
 type LiquidDragProps = {
   items: Photo[];
@@ -22,7 +27,13 @@ const hideSurface = (canvas: HTMLCanvasElement) => {
 };
 
 const LiquidDrag = ({
-  items, active, direction, automatic, reducedMotion, onMove, onDragging,
+  items,
+  active,
+  direction,
+  automatic,
+  reducedMotion,
+  onMove,
+  onDragging,
 }: LiquidDragProps) => {
   const surface = useRef<HTMLCanvasElement>(null);
   const images = useRef<HTMLImageElement[]>([]);
@@ -56,38 +67,54 @@ const LiquidDrag = ({
     };
   }, [reducedMotion]);
 
-  const draw = useCallback((from: number, to: number, step: number, amount: number, speed: number, y: number) => {
-    const canvas = surface.current;
-    if (!canvas || !renderer.current) return;
-    const forward = step > 0;
-    const drawn = renderer.current.draw(
-      images.current[forward ? from : to],
-      images.current[forward ? to : from],
-      forward ? amount : 1 - amount,
-      forward ? speed : -speed,
-      y,
-    );
-    canvas.style.visibility = drawn ? "visible" : "hidden";
-    if (canvas.parentElement) {
-      canvas.parentElement.style.scale = String(1 - 0.04 * Math.sin(Math.PI * amount));
-    }
-  }, []);
+  const draw = useCallback(
+    (
+      from: number,
+      to: number,
+      step: number,
+      amount: number,
+      speed: number,
+      y: number,
+    ) => {
+      const canvas = surface.current;
+      if (!canvas || !renderer.current) return;
+      const forward = step > 0;
+      const drawn = renderer.current.draw(
+        images.current[forward ? from : to],
+        images.current[forward ? to : from],
+        forward ? amount : 1 - amount,
+        forward ? speed : -speed,
+        y,
+      );
+      canvas.style.visibility = drawn ? "visible" : "hidden";
+      if (canvas.parentElement) {
+        canvas.parentElement.style.scale = String(
+          1 - 0.04 * Math.sin(Math.PI * amount),
+        );
+      }
+    },
+    [],
+  );
 
-  const settle = useCallback((from: number, to: number, step: number, complete: boolean) => {
-    animation.current?.stop();
-    const { distance, y } = preview.current;
-    preview.current = { distance: 0, y: 0.5 };
-    if (!renderer.current || !surface.current) return;
-    const canvas = surface.current;
-    const start = Math.sign(distance) === step ? Math.abs(distance) : 0;
-    const end = complete ? 1 : 0;
-    animation.current = animate(start, end, {
-      duration: complete ? Math.max(0.22, 0.76 * (1 - start)) : 0.28,
-      ease: [0.32, 0.08, 0.24, 1],
-      onUpdate: (value) => draw(from, to, step, value, (end - start) * 1.6, y),
-      onComplete: () => hideSurface(canvas),
-    });
-  }, [draw]);
+  const settle = useCallback(
+    (from: number, to: number, step: number, complete: boolean) => {
+      animation.current?.stop();
+      const { distance, y } = preview.current;
+      preview.current = { distance: 0, y: 0.5 };
+      if (!renderer.current || !surface.current) return;
+      const canvas = surface.current;
+      const start = Math.sign(distance) === step ? Math.abs(distance) : 0;
+      const end = complete ? 1 : 0;
+      animation.current = animate(start, end, {
+        duration: complete ? Math.max(0.22, 0.76 * (1 - start)) : 0.28,
+        ease: [0.32, 0.08, 0.24, 1],
+        onUpdate: (value) =>
+          draw(from, to, step, value, (end - start) * 1.6, y),
+        onComplete: () => hideSurface(canvas),
+      });
+    },
+    [draw],
+  );
 
   useLayoutEffect(() => {
     const from = previous.current;
@@ -101,7 +128,8 @@ const LiquidDrag = ({
     }
   }, [active, direction, onDragging, settle]);
 
-  const neighbor = (step: number) => (active + step + items.length) % items.length;
+  const neighbor = (step: number) =>
+    (active + step + items.length) % items.length;
 
   const startDrag = (event: PointerEvent<HTMLDivElement>) => {
     if (!event.isPrimary || event.button !== 0 || items.length < 2) return;
@@ -118,7 +146,11 @@ const LiquidDrag = ({
     if (!start || start.id !== event.pointerId) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const dx = start.x - event.clientX;
-    if (Math.abs(dx) < Math.abs(start.y - event.clientY) && !preview.current.distance) return;
+    if (
+      Math.abs(dx) < Math.abs(start.y - event.clientY) &&
+      !preview.current.distance
+    )
+      return;
     const distance = Math.max(-1, Math.min(1, dx / bounds.width));
     const y = (event.clientY - bounds.top) / bounds.height;
     preview.current = { distance, y };
@@ -134,7 +166,11 @@ const LiquidDrag = ({
     const dx = start.x - event.clientX;
     const dy = start.y - event.clientY;
     const threshold = event.currentTarget.getBoundingClientRect().width * 0.15;
-    if (event.type === "pointerup" && Math.abs(dx) >= threshold && Math.abs(dx) > Math.abs(dy)) {
+    if (
+      event.type === "pointerup" &&
+      Math.abs(dx) >= threshold &&
+      Math.abs(dx) > Math.abs(dy)
+    ) {
       onMove(Math.sign(dx));
     } else if (preview.current.distance) {
       const step = Math.sign(preview.current.distance);
@@ -163,7 +199,9 @@ const LiquidDrag = ({
           className={`absolute inset-0 ${index === active ? "visible" : "invisible"}`}
         >
           <img
-            ref={(image) => { if (image) images.current[index] = image; }}
+            ref={(image) => {
+              if (image) images.current[index] = image;
+            }}
             src={photo(name)}
             alt={alt}
             loading="lazy"
@@ -172,10 +210,18 @@ const LiquidDrag = ({
             data-position-y={positionY}
             style={{ objectPosition: `50% ${positionY}%` }}
           />
-          <figcaption className={`z-10 ${photoCaptionClass} max-[420px]:text-sm`}>{caption}</figcaption>
+          <figcaption
+            className={`z-10 ${photoCaptionClass} max-[420px]:text-sm`}
+          >
+            {caption}
+          </figcaption>
         </figure>
       ))}
-      <canvas ref={surface} aria-hidden="true" className="invisible absolute inset-0 size-full" />
+      <canvas
+        ref={surface}
+        aria-hidden="true"
+        className="invisible absolute inset-0 size-full"
+      />
     </div>
   );
 };
