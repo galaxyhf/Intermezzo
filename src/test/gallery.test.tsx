@@ -16,7 +16,7 @@ describe("galeria de fotos", () => {
     render(<Gallery />);
     const gallery = screen.getByRole("region", { name: "Fotos de eventos" });
     fireEvent.keyDown(gallery, { key: "ArrowLeft" });
-    expect(screen.getByRole("img", { name: /festa de 15 anos/i })).toBeVisible();
+    expect(screen.getByRole("img", { name: /violino, partituras e teclado/i })).toBeVisible();
     fireEvent.keyDown(gallery, { key: "ArrowRight" });
     expect(screen.getByRole("img", { name: /partitura diante/i })).toBeVisible();
   });
@@ -53,6 +53,8 @@ describe("galeria de fotos", () => {
     expect(screen.getByRole("img", { name: /violinos e programa/i })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Ir para foto 3" }));
     expect(screen.getByRole("img", { name: /festa de 15 anos/i })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Próxima foto" }));
+    expect(screen.getByRole("img", { name: /violino, partituras e teclado/i })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Próxima foto" }));
     expect(screen.getByRole("img", { name: /partitura diante/i })).toBeVisible();
   });

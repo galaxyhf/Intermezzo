@@ -4,7 +4,7 @@ import { createLiquidRenderer } from "../lib/liquid-renderer";
 import { photo } from "../lib/site";
 import { photoCaptionClass } from "../lib/styles";
 
-export type Photo = { name: string; alt: string; caption: string };
+export type Photo = { name: string; alt: string; caption: string; positionY?: number };
 
 type LiquidDragProps = {
   items: Photo[];
@@ -153,7 +153,7 @@ const LiquidDrag = ({
       onLostPointerCapture={endDrag}
       aria-live={automatic ? "off" : "polite"}
     >
-      {items.map(({ name, alt, caption }, index) => (
+      {items.map(({ name, alt, caption, positionY = 50 }, index) => (
         <figure
           key={name}
           role="group"
@@ -169,6 +169,8 @@ const LiquidDrag = ({
             loading="lazy"
             draggable={false}
             className="h-full w-full object-cover"
+            data-position-y={positionY}
+            style={{ objectPosition: `50% ${positionY}%` }}
           />
           <figcaption className={`z-10 ${photoCaptionClass} max-[420px]:text-sm`}>{caption}</figcaption>
         </figure>

@@ -7,6 +7,7 @@ import About from "./components/About";
 import Members from "./components/Members";
 import Events from "./components/Events";
 import Gallery from "./components/Gallery";
+import Backstage from "./components/Backstage";
 import Repertoire from "./components/Repertoire";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -44,6 +45,7 @@ const App = () => {
         <Members />
         <Events />
         <Gallery />
+        <Backstage />
         <Repertoire />
         <Contact />
       </main>

@@ -12,7 +12,7 @@ precision highp float;
 in vec2 uv;
 out vec4 fragColor;
 uniform sampler2D imageA, imageB;
-uniform vec2 cropA, cropB;
+uniform vec3 cropA, cropB;
 uniform vec3 effects;
 uniform float progress, velocity, pointerY;
 
@@ -27,9 +27,10 @@ vec3 layer(sampler2D tex, vec2 p, float split, vec3 base) {
   return vec3(r.r, c.g, b.b) + base * (1.0 - vec3(r.a, c.a, b.a));
 }
 
-vec3 slide(vec2 p, float offset, sampler2D image, vec2 crop, float split) {
+vec3 slide(vec2 p, float offset, sampler2D image, vec3 crop, float split) {
   p.x += offset * 0.18;
-  return layer(image, (p - 0.5) * crop + 0.5, split * crop.x, vec3(0.0));
+  vec2 anchor = vec2(0.5, crop.z);
+  return layer(image, (p - anchor) * crop.xy + anchor, split * crop.x, vec3(0.0));
 }
 
 void main() {
@@ -119,7 +120,8 @@ export const createLiquidRenderer = (canvas: HTMLCanvasElement) => {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     }
     const ratio = (canvas.width / canvas.height) / (image.naturalWidth / image.naturalHeight);
-    gl.uniform2f(crops[unit], Math.min(1, ratio), Math.min(1, 1 / ratio));
+    const anchorY = Number(image.dataset.positionY ?? 50) / 100;
+    gl.uniform3f(crops[unit], Math.min(1, ratio), Math.min(1, 1 / ratio), anchorY);
     return true;
   };
 
